@@ -1,6 +1,7 @@
 #include "header.hpp"
 
 //nCr 前計算O(n) クエリO(1) 何回も計算するときに。
+
 mint binom(int n,int r){
 	if(n<0 || r<0 || n<r)
 		return 0;
@@ -14,6 +15,7 @@ mint binom(int n,int r){
 }
 
 //nCr O(r) Nがデカいときに。
+
 mint binom(ll n,int r){
 	if(n<0 || r<0 || n<r)
 		return 0;
