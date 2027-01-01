@@ -2,6 +2,7 @@
 // https://atcoder.jp/contests/abc294/submissions/79684525
 // https://judge.yosupo.jp/submission/407612
 // https://yukicoder.me/submissions/1191338
+// add_edge型にしようと思ったが、id[]呼び出し前にbuild忘れしたらやばいので諦め
 
 struct HLD{
 	int n;
