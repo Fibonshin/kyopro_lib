@@ -20,7 +20,11 @@ struct RerootingDP{
 		cnt_e++;
 	}
 	template<class T>
-	vector<T> reroot(auto op,auto add_v,auto add_e,auto id){
+	vector<T> reroot(auto _op,auto _add_v,auto _add_e,auto _id){
+		auto op=[&](const T& a,const T& b)->T{return _op(a,b);};
+		auto add_v=[&](int v,const T& a)->T{return _add_v(v,a);};
+		auto add_e=[&](int i,const T& a)->T{return _add_e(i,a);};
+		auto id=[&]()->T{return _id();};
 		vector<T> dp(n,id());
 		auto dfs1=[&](auto&& f,int u,int p)->void{
 			T cur=id();
@@ -42,7 +46,7 @@ struct RerootingDP{
 			vector<T> l(d+1,id()),r(d+1,id());
 			rep(i,d)l[i+1]=op(l[i],dat[i]);
 			drep(i,d)r[i]=op(dat[i],r[i+1]);
-			res[u]=add_v(u,l[d]);
+			res[u]=l[d];
 			rep(i,d){
 				int v=g[u][i].first;
 				if(v==p)continue;
