@@ -8,6 +8,9 @@
 // T add_v(int v,T a): opでmergeされた結果に対して、部分木の根を追加する。
 // T add_e(int i,T a): 部分木のdpの結果にたいして、辺iを辿る
 // T id(): opに対する単位元であり、add_vすると、1頂点の部分木の答えになる。
+//
+// 備考
+// https://atcoder.jp/contests/abc348/submissions/81778547 の、GCCのバグ由来らしき謎のCE回避のため、L25~L28でラムダ関数を再生成。
 
 struct RerootingDP{
 	int n;
